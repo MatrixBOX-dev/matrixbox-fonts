@@ -45,8 +45,8 @@ systems before v1.020 never download this folder.
 
 2. **Import it by module name, with a fallback**, so the app still runs
    where the font is missing (a system before v1.020 installs the app but
-   not its fonts, and "Run online" never downloads fonts). Then, if the app
-   needs the font, it can download it when it is missing (see below):
+   not its fonts; "Run online" installs no fonts either). An app that needs
+   the font can also download it when it is missing (see below):
 
    ```python
    try: from font_compact import font_compact

@@ -28,6 +28,9 @@ systems before v1.020 never download this folder.
     "v0.4": ["..."]}
    ```
 
+   The `system` value is the oldest system that can install the listed fonts.
+   For the fonts here it is 1.020; `news` v1.003 currently needs 1.022.
+
    When the app is installed or updated, the board downloads each listed
    font from this folder into `/fonts`. A font that is already there with
    the same content is not written again, and an old copy of a listed font
@@ -42,12 +45,22 @@ systems before v1.020 never download this folder.
 
 2. **Import it by module name, with a fallback**, so the app still runs
    where the font is missing (a system before v1.020 installs the app but
-   not its fonts, and "Run online" never downloads fonts):
+   not its fonts; "Run online" installs no fonts either). An app that needs
+   the font can also download it when it is missing (see below):
 
    ```python
    try: from font_compact import font_compact
    except ImportError: font_compact = font_small
    ```
+
+   **Downloading when missing (optional).** An app that must have the font
+   can fetch it at the point it needs it, as `news` (Bold and Compact) and
+   `departures` (Cyrillic) do: download the file from the raw URL of this repo
+   (`https://raw.githubusercontent.com/MatrixBOX-dev/matrixbox-fonts/main/font_<name>.py`),
+   create `/fonts` first if it is missing (`os.stat`, then `os.mkdir` only when
+   it is not there), write it to `/fonts/font_<name>.py`, then import it. A font
+   that is already loaded stays in memory until the board restarts, so a
+   fresh download is only seen after a restart.
 
 3. **Don't put a copy of a shared font in the app's folder.** The app's own
    folder is searched first, so a copy there hides the shared one, and two
@@ -56,7 +69,7 @@ systems before v1.020 never download this folder.
 ## Fonts that only one app uses
 
 Keep them in the app's folder, with the app's name in the file name
-(`glance/font_glance_icons8.py` in matrixbox-apps), so they can never clash with a shared
+(for example `<app>/font_<app>_icons.py` in matrixbox-apps), so they can never clash with a shared
 font. Move a font here when a second app wants it.
 
 ## Format and changes

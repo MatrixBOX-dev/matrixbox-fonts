@@ -9,6 +9,7 @@ later), which is on the import path after `/lib`.
 | `font_bold.py` | Bold: headlines | 7 |
 | `font_tall.py` | Tall | 11 |
 | `font_seg24.py` | Segment: clock digits | 24 |
+| `font_icons8.py` | Weather and calendar icons (glyph table only; the icon names are in the app) | 8 |
 | `font_cyrillic.py` | Cyrillic (Bulgarian) letters, added to `font_large`, `font_small` and `font_mini`. Not listed in an app's version file: the app downloads it when a station is in Bulgaria | - |
 
 The system fonts `font_mini`, `font_small` and `font_large` are not here:
